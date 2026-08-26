@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int          @id @default(autoincrement())
+  username  String       @unique
+  email     String       @unique
+  password  String
+  games     GameResult[]
+  createdAt DateTime     @default(now())
+}
+
+model GameResult {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  user           User     @relation(fields: [userId], references: [id])
+  scoreTime      Float
+  correctChars   Int
+  wrongAttempts  Int
+  penaltyTime    Float
+  createdAt      DateTime @default(now())
+}
