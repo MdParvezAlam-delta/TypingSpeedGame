@@ -123,7 +123,10 @@ const resolvers = {
 const yoga = createYoga({
   schema: createSchema({ typeDefs, resolvers }),
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: [
+      process.env.FRONTEND_URL || 'http://localhost:5173',
+      'https://typing-speed-frontend.onrender.com',
+    ],
   },
   context: ({ request }) => {
     const token = request.headers.get("authorization")?.replace("Bearer ", "");
